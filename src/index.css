@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FCF3EA;
+  --color-cream-biscuit: #F8E9DC;
+  --color-blush: #F9DCE2;
+  --color-blush-soft: #FDF2F4;
+  --color-strawberry: #D98C9E;
+  --color-strawberry-hover: #EBC4CE;
+  --color-strawberry-deep: #A95468;
+  --color-mint: #D9EDE2;
+  --color-cocoa: #4B3531;
+  --color-taupe: #7A6059;
+  --color-gold: #E6AC30;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FCF3EA;
+    color: #4B3531;
+  }
+
+  body {
+    background-color: #FCF3EA;
+    color: #4B3531;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D98C9E;
+    outline-offset: 2px;
+  }
+}
+
+/* Flat borderless soft elevation */
+.soft-card {
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(75, 53, 49, 0.055);
+}
+
+/* Primary artisanal cocoa pill button */
+.btn-artisan {
+  position: relative;
+  overflow: hidden;
+  background-color: #4B3531;
+  color: #FFF9F4;
+  box-shadow: 0 8px 22px rgba(75, 53, 49, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.btn-artisan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 244, 232, 0.22) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-artisan:hover {
+  transform: translateY(-2px);
+  background-color: #3D2926;
+  box-shadow: 0 12px 28px rgba(75, 53, 49, 0.2);
+}
+
+.btn-artisan:hover::before {
+  transform: translateX(260%) skewX(-18deg);
+}
+
+.btn-artisan:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 6px 14px rgba(75, 53, 49, 0.16);
+}
+
+/* Infinite continuous Google reviews marquee moving smoothly to the RIGHT */
+@keyframes mc-reviews-scroll {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.mc-marquee-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mc-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.mc-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: mc-reviews-scroll 70s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-artisan:hover,
+  .btn-artisan:active {
+    transform: none;
+  }
+
+  .btn-artisan::before {
+    display: none;
+  }
+}
